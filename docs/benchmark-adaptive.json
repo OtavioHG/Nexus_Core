@@ -1,0 +1,120 @@
+{
+  "2.1.0": {
+    "mode": "SIMULATED_PROVIDER",
+    "python": "3.14.10",
+    "sqlite": "3.55.0",
+    "system": "Linux",
+    "arch": "x86_64",
+    "cold_process_doctor": {
+      "n": 10,
+      "p50_ms": 164.006,
+      "p95_ms": 177.318,
+      "max_ms": 177.318
+    },
+    "app_initialization_ms": 7.571,
+    "idle_rss_mib_linux": 42.38,
+    "peak_rss_mib": 46.6,
+    "catalog_handler": {
+      "n": 50,
+      "p50_ms": 1.672,
+      "p95_ms": 2.108,
+      "max_ms": 2.166
+    },
+    "create_chat_and_generate_sse": {
+      "n": 50,
+      "p50_ms": 10.699,
+      "p95_ms": 12.556,
+      "max_ms": 16.342
+    },
+    "concurrent_chat": {
+      "jobs": 50,
+      "workers": 8,
+      "wall_ms": 428.678,
+      "requests_per_second": 116.6
+    },
+    "agent_runs": {
+      "independent_tasks": 8,
+      "consolidation_tasks": 1,
+      "fixture_ms_per_call": 25.0,
+      "results_by_parallelism": {
+        "1": {
+          "n": 5,
+          "p50_ms": 372.615,
+          "p95_ms": 404.774,
+          "max_ms": 404.774
+        },
+        "4": {
+          "n": 5,
+          "p50_ms": 161.313,
+          "p95_ms": 178.382,
+          "max_ms": 178.382
+        },
+        "8": {
+          "n": 5,
+          "p50_ms": 136.017,
+          "p95_ms": 138.18,
+          "max_ms": 138.18
+        }
+      }
+    }
+  },
+  "2.2.0": {
+    "mode": "SIMULATED_PROVIDER",
+    "python": "3.14.10",
+    "sqlite": "3.55.0",
+    "system": "Linux",
+    "arch": "x86_64",
+    "cold_process_doctor": {
+      "n": 10,
+      "p50_ms": 168.026,
+      "p95_ms": 221.267,
+      "max_ms": 221.267
+    },
+    "app_initialization_ms": 10.836,
+    "idle_rss_mib_linux": 42.8,
+    "peak_rss_mib": 47.54,
+    "catalog_handler": {
+      "n": 50,
+      "p50_ms": 1.725,
+      "p95_ms": 2.112,
+      "max_ms": 2.626
+    },
+    "create_chat_and_generate_sse": {
+      "n": 50,
+      "p50_ms": 10.433,
+      "p95_ms": 12.654,
+      "max_ms": 14.004
+    },
+    "concurrent_chat": {
+      "jobs": 50,
+      "workers": 8,
+      "wall_ms": 403.409,
+      "requests_per_second": 123.9
+    },
+    "agent_runs": {
+      "independent_tasks": 8,
+      "consolidation_tasks": 1,
+      "fixture_ms_per_call": 25.0,
+      "results_by_parallelism": {
+        "1": {
+          "n": 5,
+          "p50_ms": 466.446,
+          "p95_ms": 500.981,
+          "max_ms": 500.981
+        },
+        "4": {
+          "n": 5,
+          "p50_ms": 222.985,
+          "p95_ms": 257.866,
+          "max_ms": 257.866
+        },
+        "8": {
+          "n": 5,
+          "p50_ms": 220.842,
+          "p95_ms": 251.126,
+          "max_ms": 251.126
+        }
+      }
+    }
+  }
+}

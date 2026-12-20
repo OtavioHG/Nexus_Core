@@ -1,0 +1,59 @@
+{
+  "mode": "SIMULATED_PROVIDER",
+  "python": "3.14.10",
+  "sqlite": "3.55.0",
+  "system": "Linux",
+  "arch": "x86_64",
+  "cold_process_doctor": {
+    "n": 10,
+    "p50_ms": 165.687,
+    "p95_ms": 186.393,
+    "max_ms": 186.393
+  },
+  "app_initialization_ms": 10.675,
+  "idle_rss_mib_linux": 41.75,
+  "peak_rss_mib": 45.57,
+  "catalog_handler": {
+    "n": 100,
+    "p50_ms": 1.25,
+    "p95_ms": 1.518,
+    "max_ms": 2.06
+  },
+  "create_chat_and_generate_sse": {
+    "n": 100,
+    "p50_ms": 8.864,
+    "p95_ms": 10.788,
+    "max_ms": 12.284
+  },
+  "concurrent_chat": {
+    "jobs": 100,
+    "workers": 8,
+    "wall_ms": 711.618,
+    "requests_per_second": 140.5
+  },
+  "agent_runs": {
+    "independent_tasks": 8,
+    "consolidation_tasks": 1,
+    "fixture_ms_per_call": 25.0,
+    "results_by_parallelism": {
+      "1": {
+        "n": 5,
+        "p50_ms": 342.505,
+        "p95_ms": 355.723,
+        "max_ms": 355.723
+      },
+      "4": {
+        "n": 5,
+        "p50_ms": 147.904,
+        "p95_ms": 167.183,
+        "max_ms": 167.183
+      },
+      "8": {
+        "n": 5,
+        "p50_ms": 117.232,
+        "p95_ms": 122.135,
+        "max_ms": 122.135
+      }
+    }
+  }
+}

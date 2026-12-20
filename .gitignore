@@ -1,0 +1,43 @@
+# Python and Node
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage*
+node_modules/
+dist/
+build/
+*.egg-info/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.nxb
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.zip
+*.tar.gz
+.nexus-data/
+.nexus-recovery/
+.nexus/
+.aws/
+.codex/
+.agents/
+data/
+workspaces/
+migration_backups/
+backups/
+logs/
+.vscode/
+.idea/
+.DS_Store
+# Historical generated evidence stays local
+docs/evidencias/

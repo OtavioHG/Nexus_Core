@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>NEXUS CORE</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <aside id="sidebar" class="sidebar">
+    <a class="brand" href="#home"><span class="brand-mark" data-icon="network" aria-hidden="true"></span><span class="brand-name">NEXUS <small>CORE</small></span></a>
+    <div class="workspace-select">
+      <label for="project-select">Projeto atual</label>
+      <select id="project-select"></select>
+    </div>
+    <button class="button new-chat" id="new-chat" title="Nova conversa"><span data-icon="plus" aria-hidden="true"></span><span class="nav-label">Nova conversa</span></button>
+    <nav id="nav" aria-label="Navegação principal">
+      <a href="#home" data-page="home" title="Início"><span data-icon="home" aria-hidden="true"></span><span class="nav-label">Início</span></a>
+      <a href="#chat" data-page="chat" title="Chat"><span data-icon="chat" aria-hidden="true"></span><span class="nav-label">Chat</span></a>
+      <a href="#agents" data-page="agents" title="Agents Studio"><span data-icon="agents" aria-hidden="true"></span><span class="nav-label">Agents Studio</span></a>
+      <a href="#execution" data-page="execution" title="Execution Center"><span data-icon="execution" aria-hidden="true"></span><span class="nav-label">Execution Center</span></a>
+      <a href="#projects" data-page="projects" title="Projetos"><span data-icon="folder" aria-hidden="true"></span><span class="nav-label">Projetos</span></a>
+      <a href="#models" data-page="models" title="Biblioteca de modelos"><span data-icon="library" aria-hidden="true"></span><span class="nav-label">Biblioteca de modelos</span></a>
+      <a href="#providers" data-page="providers" title="Provedores"><span data-icon="plug" aria-hidden="true"></span><span class="nav-label">Provedores</span></a>
+      <a href="#apikeys" data-page="apikeys" title="API & Chaves"><span data-icon="key" aria-hidden="true"></span><span class="nav-label">API & Chaves</span></a>
+      <a href="#settings" data-page="settings" title="Configurações"><span data-icon="settings" aria-hidden="true"></span><span class="nav-label">Configurações</span></a>
+      <a href="#trash" data-page="trash" title="Lixeira"><span data-icon="trash" aria-hidden="true"></span><span class="nav-label">Lixeira</span></a>
+    </nav>
+    <section class="history" aria-label="Histórico">
+      <p class="eyebrow">Conversas recentes</p>
+      <a class="history-link" href="#history">Gerenciar conversas</a>
+      <div id="history"></div>
+    </section>
+    <footer class="sidebar-foot"><i aria-hidden="true"></i><span class="nav-label">Instância local</span></footer>
+  </aside>
+  <div class="shell">
+    <header class="topbar">
+      <button id="menu" class="icon-button menu" aria-label="Alternar navegação" aria-expanded="true" aria-controls="sidebar"><span data-icon="panel" aria-hidden="true"></span></button>
+      <span id="breadcrumb" class="breadcrumb">Início</span>
+      <button id="global-search" class="search-trigger" aria-label="Buscar ou abrir um comando"><span data-icon="search" aria-hidden="true"></span><span class="search-label">Buscar ou abrir um comando</span><kbd>Ctrl K</kbd></button>
+      <span id="connection" class="connection" role="status">Conectando…</span>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <template id="chat-template">
+    <section class="chat-page">
+      <div class="chat-toolbar">
+        <div><h1 id="chat-title">Chat</h1><div class="actions" id="chat-actions"></div></div>
+        <div id="chat-route" class="route"></div>
+      </div>
+      <div class="timeline" id="timeline" role="region" aria-label="Mensagens" aria-busy="false">
+        <div class="welcome" id="welcome">
+          <div class="hero-mark" aria-hidden="true"></div>
+          <h2>O que vamos criar?</h2>
+          <p>Converse com um modelo, explore uma ideia ou desenvolva um projeto com seus agentes.</p>
+          <div class="suggestions">
+            <button type="button" data-suggestion="Ajude-me a planejar as etapas e os critérios de aceitação de um novo projeto.">Planejar um projeto <span aria-hidden="true">↗</span></button>
+            <button type="button" data-suggestion="Ajude-me a revisar uma ideia. Comece me perguntando o objetivo e as restrições.">Revisar uma ideia <span aria-hidden="true">↗</span></button>
+            <a href="#agents">Montar uma equipe <span aria-hidden="true">↗</span></a>
+          </div>
+          <a id="setup-link" href="#providers" class="setup-link" hidden>Configurar um provedor <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="composer-area">
+        <form id="composer" class="composer">
+          <label class="sr-only" for="prompt">Mensagem</label>
+          <textarea rows="2" id="prompt" maxlength="24000" placeholder="Escreva uma mensagem…"></textarea>
+          <div id="attachment-list" class="chips" role="group" aria-label="Anexos"></div>
+          <div class="composer-controls">
+            <label for="attach" class="button secondary subtle">＋ Anexar</label>
+            <input id="attach" class="sr-only" type="file" multiple accept="text/*,.json,.csv,.py,.js,.ts,.md,.log">
+            <label class="switch compact"><input type="checkbox" id="structured"> Resposta JSON</label>
+            <span class="spacer"></span>
+            <button type="button" class="button secondary" id="regenerate" hidden>Regenerar</button>
+            <button type="button" class="button secondary" id="chat-cancel" hidden>Cancelar</button>
+            <button type="submit" class="button primary" id="send">Enviar <span aria-hidden="true">↑</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </template>
+</body>
+</html>

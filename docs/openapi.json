@@ -1,0 +1,181 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NEXUS 2.0 API Gateway",
+    "version": "2.3.0",
+    "description": "API independente do NEXUS 2.0 com endpoints compatíveis com OpenAI (/v1/*) e endpoints nativos versionados (/api/v1/*) para orquestração multiagentes, artefatos verificados, telemetria de tokens e gestão de cotas."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Instância local padrão"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "NexusBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "NEXUS API Key (nxs_live_...)"
+      }
+    }
+  },
+  "security": [
+    {
+      "NexusBearer": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Status de saúde da instância NEXUS",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Instância operacional"
+          }
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "summary": "Listar modelos elegíveis (compatível com OpenAI)",
+        "responses": {
+          "200": {
+            "description": "Lista de modelos no formato OpenAI"
+          }
+        }
+      }
+    },
+    "/v1/chat/completions": {
+      "post": {
+        "summary": "Gerar conclusão de chat (compatível com OpenAI, com suporte a SSE streaming)",
+        "responses": {
+          "200": {
+            "description": "Objeto chat.completion ou stream SSE"
+          }
+        }
+      }
+    },
+    "/v1/responses": {
+      "post": {
+        "summary": "Gerar resposta estruturada (compatível com OpenAI Responses API)",
+        "responses": {
+          "200": {
+            "description": "Objeto response ou stream SSE"
+          }
+        }
+      }
+    },
+    "/api/v1/agents": {
+      "get": {
+        "summary": "Listar perfis de agentes",
+        "responses": {
+          "200": {
+            "description": "Lista de agentes"
+          }
+        }
+      }
+    },
+    "/api/v1/teams": {
+      "get": {
+        "summary": "Listar equipes cadastradas",
+        "responses": {
+          "200": {
+            "description": "Lista de equipes"
+          }
+        }
+      }
+    },
+    "/api/v1/projects": {
+      "get": {
+        "summary": "Listar projetos autorizados para a chave",
+        "responses": {
+          "200": {
+            "description": "Lista de projetos"
+          }
+        }
+      }
+    },
+    "/api/v1/executions": {
+      "post": {
+        "summary": "Iniciar execução multiagentes ou de equipe",
+        "responses": {
+          "200": {
+            "description": "Execução criada"
+          }
+        }
+      }
+    },
+    "/api/v1/executions/{id}": {
+      "get": {
+        "summary": "Consultar estado, tarefas, checkpoints e artefatos de uma execução",
+        "responses": {
+          "200": {
+            "description": "Detalhes da execução"
+          }
+        }
+      }
+    },
+    "/api/v1/executions/{id}/cancel": {
+      "post": {
+        "summary": "Cancelar execução em andamento",
+        "responses": {
+          "200": {
+            "description": "Execução cancelada"
+          }
+        }
+      }
+    },
+    "/api/v1/executions/{id}/artifacts": {
+      "get": {
+        "summary": "Listar artefatos verificados e manifesto de uma execução",
+        "responses": {
+          "200": {
+            "description": "Artefatos e manifesto"
+          }
+        }
+      }
+    },
+    "/api/v1/executions/{id}/export": {
+      "get": {
+        "summary": "Exportar ZIP completo da execução (arquivos, manifesto, checkpoints e registros)",
+        "responses": {
+          "200": {
+            "description": "Arquivo ZIP"
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{id}/download": {
+      "get": {
+        "summary": "Baixar artefato verificado individualmente",
+        "responses": {
+          "200": {
+            "description": "Conteúdo do arquivo"
+          }
+        }
+      }
+    },
+    "/api/v1/usage": {
+      "get": {
+        "summary": "Consultar consumo real e estimado de tokens",
+        "responses": {
+          "200": {
+            "description": "Relatório de consumo"
+          }
+        }
+      }
+    },
+    "/api/v1/quotas": {
+      "get": {
+        "summary": "Consultar cotas internas e cotas observadas dos provedores",
+        "responses": {
+          "200": {
+            "description": "Estado das cotas"
+          }
+        }
+      }
+    }
+  }
+}

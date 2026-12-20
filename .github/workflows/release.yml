@@ -1,0 +1,27 @@
+name: Publish v2.3.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/RELEASE-NOTES-2.3.0.md
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'OtavioHG/Nexus_Core' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Publish the approved version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v2.3.0 --json tagName >/dev/null 2>&1; then
+            exit 0
+          fi
+          gh release create v2.3.0 --target "$GITHUB_SHA" \
+            --title "NEXUS v2.3.0 — Final Stable Release" \
+            --notes-file docs/RELEASE-NOTES-2.3.0.md

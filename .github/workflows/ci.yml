@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
+      - run: python -m compileall -q nexus2 sdk tests
+      - run: python -m unittest discover -v
+      - run: python -m nexus2 --data "$RUNNER_TEMP/nexus-test" doctor
+      - run: python -m pip install pip-audit
+      - run: pip-audit -r requirements.txt
+  interface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - run: node --check nexus2/web/app.js
+      - run: node --check sdk/javascript/nexus_client.mjs
+      - run: node --check sdk/javascript/examples.mjs
+      - run: bash -n sdk/curl/examples.sh
+      - run: node tests/sdk.mjs
+      - run: npm init -y
+      - run: npm install --save-dev --save-exact jsdom@26.1.0 axe-core@4.10.3 playwright@1.65.1
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - run: NEXUS_AXE=axe-core node tests/frontend.mjs
+      - run: node tests/frontend.mjs --browser
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
