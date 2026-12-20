@@ -228,10 +228,16 @@ async function domSuite() {
 async function browserSuite() {
   const browserOrigin = await serverReady;
   const {chromium} = require(process.env.NEXUS_PLAYWRIGHT || "playwright");
-  const browser = await chromium.launch({channel:"chromium",headless:true,args:["--disable-crashpad-for-testing"]});
+  const shell = await fetch(browserOrigin);
+  assert.equal(shell.status,200);
+  assert.match(shell.headers.get("content-type"), /^text\/html\b/);
+  await shell.text();
+  const browser = await chromium.launch({headless:true});
   try {
     const page = await browser.newPage({viewport:{width:1280,height:820}});
-    await page.goto(browserOrigin);
+    page.on("requestfailed", request => console.error("Browser request failed:", request.url(), request.failure()?.errorText));
+    page.on("download", download => console.error("Unexpected browser download:", download.url()));
+    await page.goto(browserOrigin,{waitUntil:"commit"});
     await page.getByRole("heading",{name:/Conecte modelos/}).waitFor();
     await page.getByRole("navigation").getByRole("link",{name:"Provedores",exact:true}).click();
     await page.getByLabel("Chave de API").fill("fixture-browser-api-credential");
