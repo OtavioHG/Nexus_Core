@@ -8,17 +8,26 @@ const root = new URL("..",import.meta.url);
 const require = createRequire(import.meta.url);
 const origin = "http://localhost";
 const runtime = process.argv.includes("--browser") ? "browser" : "dom";
-const processBackend = spawn(process.env.PYTHON || "python",["-m","tests.frontend_bridge"],
+const backendArgs = ["-m","tests.frontend_bridge"];
+if (runtime === "browser") backendArgs.push("--serve");
+const processBackend = spawn(process.env.PYTHON || "python",backendArgs,
   {cwd:root,stdio:["pipe","pipe","inherit"]});
 const output = readline.createInterface({input:processBackend.stdout});
 const pending = new Map();
 let requestId = 0;
+let resolveServer, rejectServer;
+const serverReady = runtime === "browser" ? new Promise((resolve,reject) => {
+  resolveServer = resolve;
+  rejectServer = reject;
+}) : null;
 output.on("line",line => {
   const answer = JSON.parse(line);
+  if (answer.origin) { resolveServer(answer.origin); return; }
   pending.get(answer.id)?.resolve(answer);
   pending.delete(answer.id);
 });
 processBackend.on("exit",code => {
+  if (rejectServer) rejectServer(new Error("Backend de navegador encerrado: " + code));
   for (const item of pending.values()) item.reject(new Error("Backend de testes encerrado: " + code));
 });
 
@@ -217,16 +226,12 @@ async function domSuite() {
 }
 
 async function browserSuite() {
+  const browserOrigin = await serverReady;
   const {chromium} = require(process.env.NEXUS_PLAYWRIGHT || "playwright");
   const browser = await chromium.launch({channel:"chromium",headless:true,args:["--disable-crashpad-for-testing"]});
   try {
     const page = await browser.newPage({viewport:{width:1280,height:820}});
-    await page.route(origin+"/**", async route => {
-      const req = route.request();
-      const item = await backend(req.url(),{method:req.method(),headers:req.headers(),body:req.postData()});
-      await route.fulfill({status:item.status,headers:item.headers,body:Buffer.from(item.body,"base64")});
-    });
-    await page.goto(origin);
+    await page.goto(browserOrigin);
     await page.getByRole("heading",{name:/Conecte modelos/}).waitFor();
     await page.getByRole("navigation").getByRole("link",{name:"Provedores",exact:true}).click();
     await page.getByLabel("Chave de API").fill("fixture-browser-api-credential");
