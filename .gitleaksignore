@@ -1,0 +1,3 @@
+# Exact historical matches verified as synthetic fixtures and a UI placeholder.
+6d31d7099ff3cc67a39339304894c4d99604d173:tests/fixtures.py:generic-api-key:10
+6d31d7099ff3cc67a39339304894c4d99604d173:nexus2/web/app.js:curl-auth-header:2353
