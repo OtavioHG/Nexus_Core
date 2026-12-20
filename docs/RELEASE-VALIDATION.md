@@ -49,4 +49,26 @@ The installed cryptography 51.0.1 package declares Apache-2.0 OR BSD-3-Clause, c
 
 References: [Apache License](https://www.apache.org/licenses/LICENSE-2.0.html), [cryptography](https://cryptography.io/en/38.0.4/changelog/), [cffi](https://github.com/python-cffi/cffi/blob/main/LICENSE), [pycparser](https://github.com/eliben/pycparser).
 
-The owner approved public distribution. Public CI results remain to be verified.
+The owner approved public distribution.
+
+## GitHub publication and verification
+
+The v2.3.0 release was published on December 20, 2026. The release tag resolves to commit `6d31d7099ff3cc67a39339304894c4d99604d173`, whose Git tree exactly matched the audited local snapshot of 86 files. The release workflow completed successfully. See the [official release](https://github.com/OtavioHG/Nexus_Core/releases/tag/v2.3.0) and [publication workflow](https://github.com/OtavioHG/Nexus_Core/actions/runs/50687392536).
+
+The [fourth public CI run](https://github.com/OtavioHG/Nexus_Core/actions/runs/50687887881), against commit `4ec0bae8582c0fcd2b46bb741f8a1c4b0badfb56`, passed every job:
+
+| Check | GitHub Actions result |
+| --- | --- |
+| Python 3.11 | 82 tests passed in 19.421 seconds |
+| Python 3.14 | 82 tests passed in 14.788 seconds |
+| Integrity and dependency consistency | SQLite, vault and loopback passed on both Python versions; no broken requirements |
+| Python dependency audit | No known vulnerabilities reported by pip-audit on both versions |
+| JavaScript dependency audit | Zero vulnerabilities reported by npm audit |
+| JavaScript SDK | Passed |
+| JSDOM and axe-core | Passed |
+| Chromium | Passed the browser flow and mobile navigation |
+| Gitleaks | Five public commits scanned; no leaks found following review of two exact synthetic matches |
+
+The initial CI scan flagged a fixture key and an example UI authorization placeholder. Both were verified against source. Only their exact historical fingerprints are documented in `.gitleaksignore`; the full public history is scanned on each CI run. The Chromium test harness was adjusted to use a controlled loopback server and standard headless Chromium. These follow-up commits change only the test infrastructure and retain the original release tag and runtime code.
+
+Live inference against external providers remains untested; no paid inference was performed.

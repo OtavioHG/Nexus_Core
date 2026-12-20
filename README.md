@@ -6,7 +6,7 @@
 
 [Português (Brasil)](README.pt-BR.md) · [API reference](docs/API.md) · [Changelog](CHANGELOG.md)
 
-NEXUS is an AI orchestration platform featuring multi-agent execution, adaptive model routing, intelligent token management, isolated workspaces, artifact generation, and a unified API gateway. It runs locally with a Python backend, SQLite persistence and a browser interface.
+NEXUS is an open-source AI orchestration platform featuring multi-agent execution, adaptive model routing, intelligent token management, secure workspaces, artifact generation, and a unified API gateway. It runs locally with a Python backend, SQLite persistence and a browser interface.
 
 ## Architecture
 

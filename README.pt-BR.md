@@ -6,7 +6,7 @@
 
 [English](README.md) · [Referência da API](docs/API.md) · [Changelog](CHANGELOG.md)
 
-Plataforma de orquestração de IA com execução multiagentes, roteamento adaptativo de modelos, gerenciamento de tokens, workspaces isolados, geração de artefatos e gateway unificado. Executa localmente com backend Python, SQLite e interface web.
+Plataforma de código aberto para orquestração de IA com execução multiagentes, roteamento adaptativo de modelos, gerenciamento de tokens, workspaces isolados, geração de artefatos e gateway unificado. Executa localmente com backend Python, SQLite e interface web.
 
 ## Arquitetura
 
